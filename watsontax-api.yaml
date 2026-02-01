@@ -1,0 +1,66 @@
+openapi: 3.0.0
+info:
+  title: WatsonTax API
+  description: API for analyzing invoices and managing tax transactions for the WatsonTax application.
+  version: 1.0.0
+servers:
+  - url: https://api.watsontax.demo.com/v1
+    description: Production API
+paths:
+  /analyze:
+    post:
+      summary: Analyze a file for tax data
+      description: Uploads and analyzes a document (invoice/receipt) to extract tax-relevant information.
+      operationId: analyzeFile
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Successful analysis
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  userId:
+                    type: string
+                  status:
+                    type: string
+  /transactions:
+    get:
+      summary: List tax transactions
+      description: Retrieves a list of recorded tax transactions.
+      operationId: listTransactions
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: List of transactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    amount:
+                      type: number
+                    date:
+                      type: string
+                    description:
+                      type: string
