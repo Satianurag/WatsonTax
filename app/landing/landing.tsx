@@ -63,13 +63,7 @@ export default function LandingPage() {
               </Link>
             </div>
           </div>
-          <div className="relative aspect-auto rounded-3xl overflow-hidden shadow-2xl ring-4 ring-gradient-to-r from-pink-200 to-indigo-200">
-            <div className="absolute inset-0 bg-gradient-to-b from-pink-500/5 via-purple-500/5 to-indigo-500/10 z-10" />
-            <video className="w-full h-auto" autoPlay loop muted playsInline poster="/landing/ai-scanner-big.webp">
-              <source src="/landing/video.mp4" type="video/mp4" />
-              <Image src="/landing/ai-scanner-big.webp" alt="WatsonTax" width={1728} height={1080} priority />
-            </video>
-          </div>
+          {/* Video removed */}
         </div>
       </section>
 
@@ -353,43 +347,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="py-8 px-8 bg-gradient-to-r from-pink-50 to-indigo-50 border-t-2 border-gradient-to-r from-pink-200 to-indigo-200">
-        <div className="max-w-7xl mx-auto text-center text-sm text-gray-600">
-          Powered by IBM Cloud & watsonx.ai
-        </div>
 
-        <section className="py-12 px-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link
-                href={`mailto:${config.app.supportEmail}`}
-                className="text-sm text-gray-600 hover:text-pink-600 font-medium transition-colors"
-              >
-                Contact Us
-              </Link>
-              <Link
-                href="/docs/terms"
-                className="text-sm text-gray-600 hover:text-pink-600 font-medium transition-colors"
-              >
-                Terms of Service
-              </Link>
-              <Link
-                href="/docs/privacy_policy"
-                className="text-sm text-gray-600 hover:text-pink-600 font-medium transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link href="/docs/ai" className="text-sm text-gray-600 hover:text-pink-600 font-medium transition-colors">
-                AI Use Disclosure
-              </Link>
-              <Link
-                href="/docs/cookie"
-                className="text-sm text-gray-600 hover:text-pink-600 font-medium transition-colors"
-              >
-                Cookie Policy
-              </Link>
-            </div>
-          </div>
-        </section>
       </footer>
     </div>
   )
